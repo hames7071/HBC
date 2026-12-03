@@ -160,9 +160,9 @@
     </main>
 
     <!-- एप विवरण मोडेल (App Details Sheet / Modal) -->
-    <div id="appModal" class="fixed inset-0 z-50 hidden">
+    <div id="appModal" class="fixed inset-0 z-50 hidden flex items-center justify-center">
         <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-sm transition-opacity" onclick="closeModal()"></div>
-        <div class="absolute bottom-0 md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 w-full md:w-[640px] bg-white rounded-t-3xl md:rounded-3xl shadow-2xl transition-transform transform translate-y-full md:translate-y-0 duration-300 ease-out flex flex-col max-h-[90vh]" id="modalContent">
+        <div class="relative w-full h-full max-w-none max-h-none bg-white rounded-none shadow-2xl transition-all transform opacity-0 scale-95 duration-300 ease-out flex flex-col overflow-hidden" id="modalContent">
             
             <!-- मोबाइलका लागि तानेर बन्द गर्ने पट्टी (Mobile Drag Handle) -->
             <div class="w-full flex justify-center py-3 md:hidden" onclick="closeModal()">
@@ -175,7 +175,7 @@
             </button>
 
             <!-- मोडेल मुख्य सामग्री (Modal Scroll Area) -->
-            <div class="px-6 pt-4 pb-6 overflow-y-auto no-scrollbar">
+            <div class="w-full max-w-4xl mx-auto flex-1 px-6 pt-4 pb-6 overflow-y-auto no-scrollbar">
                 
                 <!-- एप मुख्य जानकारी (Main App Info) -->
                 <div class="flex items-start gap-4 sm:gap-6 mb-6 mt-2">
@@ -227,11 +227,13 @@
             </div>
 
             <!-- मोडेल फुटर (Download Button Section) -->
-            <div class="p-4 border-t border-slate-100 bg-white md:rounded-b-3xl">
+            <div class="w-full border-t border-slate-100 bg-white px-4 py-4">
+                <div class="max-w-4xl mx-auto">
                 <a id="modalDownloadBtn" href="#" class="w-full flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold py-3 px-6 rounded-2xl transition duration-150 shadow-md shadow-brand-500/10">
                     <i data-lucide="download" class="w-5 h-5"></i>
                     APK सुरक्षित डाउनलोड गर्नुहोस्
                 </a>
+                </div>
             </div>
         </div>
     </div>
@@ -569,9 +571,9 @@
             modal.classList.remove('hidden');
             document.body.style.overflow = 'hidden';
             
-            setTimeout(() => {
-                content.classList.remove('translate-y-full');
-            }, 10);
+            requestAnimationFrame(() => {
+                content.classList.remove('opacity-0', 'scale-95');
+            });
             
             lucide.createIcons();
         }
@@ -581,7 +583,7 @@
             const modal = document.getElementById('appModal');
             const content = document.getElementById('modalContent');
             
-            content.classList.add('translate-y-full');
+            content.classList.add('opacity-0', 'scale-95');
             document.body.style.overflow = '';
             
             setTimeout(() => {
